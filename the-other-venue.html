@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Other Venue – Exclusive Event</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Bebas+Neue&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-dark: #8B6914;
+    --black: #080808;
+    --black-2: #0F0F0F;
+    --black-3: #161616;
+    --white: #F5F0E8;
+    --gray: #3a3a3a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* NOISE TEXTURE */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(201,168,76,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  /* GOLD BORDER LINES */
+  .gold-line-top {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), var(--gold-light), var(--gold), transparent);
+    z-index: 10;
+  }
+
+  .gold-line-bottom {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-dark), var(--gold), var(--gold-dark), transparent);
+    z-index: 10;
+  }
+
+  /* LEFT PANEL */
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 60px;
+    position: relative;
+    z-index: 2;
+    animation: fadeInLeft 1.2s ease forwards;
+  }
+
+  .logo-wrap {
+    margin-bottom: 60px;
+    animation: fadeInDown 1s ease 0.3s both;
+  }
+
+  .logo-wrap img {
+    width: 320px;
+    max-width: 100%;
+    filter: drop-shadow(0 0 30px rgba(201,168,76,0.2));
+  }
+
+  .event-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 6px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    animation: fadeInUp 1s ease 0.5s both;
+  }
+
+  .event-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 6vw, 88px);
+    font-weight: 300;
+    line-height: 1;
+    color: var(--white);
+    margin-bottom: 8px;
+    animation: fadeInUp 1s ease 0.6s both;
+  }
+
+  .event-title em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .event-subtitle {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(28px, 3vw, 48px);
+    letter-spacing: 8px;
+    color: var(--gold-dark);
+    margin-bottom: 40px;
+    animation: fadeInUp 1s ease 0.7s both;
+  }
+
+  .divider {
+    width: 80px;
+    height: 1px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    margin-bottom: 30px;
+    animation: expandWidth 1.5s ease 0.8s both;
+  }
+
+  .event-detail {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: rgba(201,168,76,0.7);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    animation: fadeInUp 1s ease 0.9s both;
+  }
+
+  /* RIGHT PANEL - ARTIST */
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+    animation: fadeInRight 1.2s ease 0.2s both;
+  }
+
+  .artist-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    filter: grayscale(20%) contrast(1.1);
+    display: block;
+  }
+
+  .artist-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to right, rgba(8,8,8,0.9) 0%, rgba(8,8,8,0.3) 40%, transparent 100%
+    ),
+    linear-gradient(
+      to top, rgba(8,8,8,0.8) 0%, transparent 50%
+    );
+  }
+
+  .artist-gold-vignette {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent 60%, rgba(201,168,76,0.05) 100%);
+  }
+
+  .artist-name-badge {
+    position: absolute;
+    bottom: 60px;
+    right: 40px;
+    text-align: right;
+    animation: fadeInUp 1s ease 1s both;
+  }
+
+  .artist-role {
+    font-size: 9px;
+    letter-spacing: 6px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .artist-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 4vw, 56px);
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .vertical-rule {
+    position: absolute;
+    top: 0; bottom: 0;
+    left: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, var(--gold-dark), var(--gold), var(--gold-dark), transparent);
+  }
+
+  /* REGISTRATION SECTION */
+  .registration {
+    background: var(--black-2);
+    padding: 100px 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .registration::before {
+    content: '';
+    position: absolute;
+    top: -200px; left: 50%;
+    transform: translateX(-50%);
+    width: 800px; height: 400px;
+    background: radial-gradient(ellipse, rgba(201,168,76,0.04) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .reg-container {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+
+  .section-eyebrow {
+    text-align: center;
+    font-size: 9px;
+    letter-spacing: 8px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    animation: fadeInUp 0.8s ease both;
+  }
+
+  .section-title {
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 5vw, 60px);
+    font-weight: 300;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .section-desc {
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: rgba(245,240,232,0.4);
+    margin-bottom: 60px;
+    text-transform: uppercase;
+  }
+
+  .gold-ornament {
+    text-align: center;
+    color: var(--gold-dark);
+    font-size: 20px;
+    letter-spacing: 12px;
+    margin-bottom: 50px;
+  }
+
+  /* FORM */
+  .form-group {
+    margin-bottom: 32px;
+    position: relative;
+  }
+
+  .form-label {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 5px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .form-input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--gray);
+    padding: 14px 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 300;
+    color: var(--white);
+    outline: none;
+    transition: border-color 0.4s ease;
+    letter-spacing: 1px;
+  }
+
+  .form-input::placeholder {
+    color: rgba(245,240,232,0.15);
+    font-style: italic;
+  }
+
+  .form-input:focus {
+    border-bottom-color: var(--gold);
+  }
+
+  .input-underline {
+    position: absolute;
+    bottom: 0; left: 0;
+    height: 1px;
+    width: 0;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    transition: width 0.5s ease;
+  }
+
+  .form-input:focus ~ .input-underline {
+    width: 100%;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+
+  /* SUBMIT BUTTON */
+  .submit-btn {
+    width: 100%;
+    margin-top: 20px;
+    padding: 20px;
+    background: transparent;
+    border: 1px solid var(--gold-dark);
+    color: var(--gold-light);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: color 0.4s ease, border-color 0.4s ease;
+  }
+
+  .submit-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    z-index: 0;
+  }
+
+  .submit-btn:hover::before { opacity: 1; }
+  .submit-btn:hover { color: var(--black); border-color: var(--gold); }
+  .submit-btn span { position: relative; z-index: 1; }
+
+  /* SUCCESS MESSAGE */
+  .success-msg {
+    display: none;
+    text-align: center;
+    padding: 24px;
+    border: 1px solid var(--gold-dark);
+    color: var(--gold-light);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-style: italic;
+    margin-top: 24px;
+    animation: fadeIn 0.6s ease;
+  }
+
+  /* ENTRIES SECTION */
+  .entries-section {
+    background: var(--black-3);
+    padding: 80px 0;
+    border-top: 1px solid rgba(201,168,76,0.1);
+  }
+
+  .entries-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+
+  .entries-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+  }
+
+  .entries-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 300;
+    color: var(--white);
+  }
+
+  .entries-count {
+    font-size: 9px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  .download-btn {
+    padding: 12px 28px;
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .download-btn:hover {
+    background: var(--gold);
+    color: var(--black);
+  }
+
+  .entries-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .entries-table th {
+    font-size: 8px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-transform: uppercase;
+    text-align: left;
+    padding: 12px 16px;
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    font-weight: 500;
+  }
+
+  .entries-table td {
+    padding: 16px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-weight: 300;
+    color: rgba(245,240,232,0.75);
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+
+  .entries-table tr:hover td {
+    color: var(--white);
+    background: rgba(201,168,76,0.03);
+  }
+
+  .no-entries {
+    text-align: center;
+    padding: 60px 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-style: italic;
+    color: rgba(245,240,232,0.2);
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--black);
+    padding: 40px;
+    text-align: center;
+    border-top: 1px solid rgba(201,168,76,0.08);
+  }
+
+  footer p {
+    font-size: 9px;
+    letter-spacing: 4px;
+    color: rgba(201,168,76,0.3);
+    text-transform: uppercase;
+  }
+
+  /* CORNER ORNAMENTS */
+  .corner-tl, .corner-tr, .corner-bl, .corner-br {
+    position: absolute;
+    width: 24px; height: 24px;
+    z-index: 5;
+  }
+  .corner-tl { top: 30px; left: 30px; border-top: 1px solid var(--gold); border-left: 1px solid var(--gold); }
+  .corner-tr { top: 30px; right: 30px; border-top: 1px solid var(--gold); border-right: 1px solid var(--gold); }
+  .corner-bl { bottom: 30px; left: 30px; border-bottom: 1px solid var(--gold); border-left: 1px solid var(--gold); }
+  .corner-br { bottom: 30px; right: 30px; border-bottom: 1px solid var(--gold); border-right: 1px solid var(--gold); }
+
+  /* ANIMATIONS */
+  @keyframes fadeInLeft {
+    from { opacity: 0; transform: translateX(-40px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes fadeInRight {
+    from { opacity: 0; transform: translateX(40px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes expandWidth {
+    from { width: 0; }
+    to { width: 80px; }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; grid-template-rows: auto 55vw; }
+    .hero-left { padding: 60px 30px 40px; }
+    .hero-right { order: -1; height: 55vw; }
+    .artist-overlay {
+      background: linear-gradient(to bottom, rgba(8,8,8,0.2) 0%, rgba(8,8,8,0.7) 100%);
+    }
+    .artist-name-badge { bottom: 20px; right: 20px; }
+    .form-row { grid-template-columns: 1fr; }
+    .entries-header { flex-direction: column; gap: 16px; align-items: flex-start; }
+    .logo-wrap img { width: 220px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO SECTION -->
+<section class="hero">
+  <div class="gold-line-top"></div>
+  <div class="corner-tl"></div>
+  <div class="corner-tr"></div>
+  <div class="corner-bl"></div>
+  <div class="corner-br"></div>
+
+  <!-- LEFT CONTENT -->
+  <div class="hero-left">
+    <div class="logo-wrap">
+      <img src="/mnt/user-data/uploads/TOV-LOGO-transparent.png" alt="The Other Venue" />
+    </div>
+
+    <p class="event-label">Exclusive Invitation</p>
+    <h1 class="event-title">An <em>Evening</em><br>Unlike<br>Any Other</h1>
+    <p class="event-subtitle">The Experience</p>
+
+    <div class="divider"></div>
+
+    <p class="event-detail">Reserve Your Place Below</p>
+  </div>
+
+  <!-- RIGHT - ARTIST -->
+  <div class="hero-right">
+    <div class="vertical-rule"></div>
+    <img class="artist-image" src="/mnt/user-data/uploads/kabza.jpeg" alt="Featured Artist" />
+    <div class="artist-overlay"></div>
+    <div class="artist-gold-vignette"></div>
+    <div class="artist-name-badge">
+      <p class="artist-role">Headline Artist</p>
+      <h2 class="artist-name">Kabza De Small</h2>
+    </div>
+  </div>
+
+  <div class="gold-line-bottom"></div>
+</section>
+
+<!-- REGISTRATION SECTION -->
+<section class="registration">
+  <div class="reg-container">
+    <p class="section-eyebrow">Limited Capacity Event</p>
+    <h2 class="section-title">Secure Your <em>Access</em></h2>
+    <p class="section-desc">Complete the form to reserve your table</p>
+    <div class="gold-ornament">— ✦ —</div>
+
+    <form id="guestForm">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="guestName">Full Name</label>
+          <input class="form-input" type="text" id="guestName" name="guestName" placeholder="Your name" required />
+          <div class="input-underline"></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="guestCount">Number of Guests</label>
+          <input class="form-input" type="number" id="guestCount" name="guestCount" placeholder="e.g. 4" min="1" max="50" required />
+          <div class="input-underline"></div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="cellphone">Cellphone Number</label>
+        <input class="form-input" type="tel" id="cellphone" name="cellphone" placeholder="+27 xxx xxx xxxx" required />
+        <div class="input-underline"></div>
+      </div>
+
+      <button type="submit" class="submit-btn"><span>Request Entry — Submit</span></button>
+    </form>
+
+    <div class="success-msg" id="successMsg">
+      ✦ &nbsp; Your reservation has been received. We will be in touch.
+    </div>
+  </div>
+</section>
+
+<!-- ENTRIES SECTION -->
+<section class="entries-section">
+  <div class="entries-container">
+    <div class="entries-header">
+      <div>
+        <h3 class="entries-title">Guest Registrations</h3>
+        <p class="entries-count" id="entriesCount">0 entries recorded</p>
+      </div>
+      <button class="download-btn" onclick="downloadCSV()">↓ Download CSV</button>
+    </div>
+
+    <table class="entries-table" id="entriesTable">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Name</th>
+          <th>Guests</th>
+          <th>Cellphone</th>
+          <th>Registered</th>
+        </tr>
+      </thead>
+      <tbody id="entriesBody">
+        <!-- Entries loaded here -->
+      </tbody>
+    </table>
+
+    <div class="no-entries" id="noEntries">No registrations yet — be the first.</div>
+  </div>
+</section>
+
+<footer>
+  <p>The Other Venue &nbsp;·&nbsp; Exclusively Private &nbsp;·&nbsp; By Invitation Only</p>
+</footer>
+
+<script>
+  const STORAGE_KEY = 'tov_guest_entries';
+
+  function getEntries() {
+    try {
+      const stored = localStorage.getItem(STORAGE_KEY);
+      return stored ? JSON.parse(stored) : [];
+    } catch { return []; }
+  }
+
+  function saveEntry(entry) {
+    const entries = getEntries();
+    entries.push(entry);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+    return entries;
+  }
+
+  function renderEntries() {
+    const entries = getEntries();
+    const tbody = document.getElementById('entriesBody');
+    const noEntries = document.getElementById('noEntries');
+    const countEl = document.getElementById('entriesCount');
+
+    countEl.textContent = entries.length + (entries.length === 1 ? ' entry recorded' : ' entries recorded');
+
+    if (entries.length === 0) {
+      noEntries.style.display = 'block';
+      tbody.innerHTML = '';
+      return;
+    }
+
+    noEntries.style.display = 'none';
+    tbody.innerHTML = entries.map((e, i) => `
+      <tr>
+        <td>${i + 1}</td>
+        <td>${escHtml(e.name)}</td>
+        <td>${escHtml(String(e.guests))}</td>
+        <td>${escHtml(e.phone)}</td>
+        <td>${escHtml(e.timestamp)}</td>
+      </tr>
+    `).join('');
+  }
+
+  function escHtml(str) {
+    return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  function downloadCSV() {
+    const entries = getEntries();
+    if (entries.length === 0) { alert('No entries to download yet.'); return; }
+
+    const header = ['#', 'Name', 'Guests', 'Cellphone', 'Registered'];
+    const rows = entries.map((e, i) => [i + 1, e.name, e.guests, e.phone, e.timestamp]);
+    const csv = [header, ...rows].map(r => r.map(c => `"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
+
+    const blob = new Blob([csv], { type: 'text/csv' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'TOV_Guest_Registrations.csv';
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  document.getElementById('guestForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const name = document.getElementById('guestName').value.trim();
+    const guests = document.getElementById('guestCount').value.trim();
+    const phone = document.getElementById('cellphone').value.trim();
+
+    if (!name || !guests || !phone) return;
+
+    const now = new Date();
+    const timestamp = now.toLocaleString('en-ZA', {
+      day: '2-digit', month: 'short', year: 'numeric',
+      hour: '2-digit', minute: '2-digit'
+    });
+
+    saveEntry({ name, guests, phone, timestamp });
+    renderEntries();
+
+    this.reset();
+    const msg = document.getElementById('successMsg');
+    msg.style.display = 'block';
+    setTimeout(() => { msg.style.display = 'none'; }, 5000);
+
+    // Scroll to entries
+    setTimeout(() => {
+      document.querySelector('.entries-section').scrollIntoView({ behavior: 'smooth' });
+    }, 800);
+  });
+
+  // Initial render
+  renderEntries();
+</script>
+</body>
+</html>
